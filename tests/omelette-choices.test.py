@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+"""Check bilingual ingredient branches without browser or third-party dependencies."""
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+class Parser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_table = self.in_row = False
+        self.rows = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'table' and 'ing' in a.get('class', '').split(): self.in_table = True
+        if tag == 'tr' and self.in_table:
+            self.in_row = True
+            self.rows.append({'attrs': a, 'text': ''})
+    def handle_data(self, data):
+        if self.in_row: self.rows[-1]['text'] += data
+    def handle_endtag(self, tag):
+        if tag == 'tr': self.in_row = False
+        if tag == 'table': self.in_table = False
+
+def visible(row, variant, base, fat):
+    a = row['attrs']
+    return all(not a.get(k) or val in a[k].split() for k, val in
+               [('data-variants', variant), ('data-bases', base), ('data-fats', fat)])
+
+pages = []
+for folder in ['recipes', 'en/recipes']:
+    p = Parser(); p.feed((ROOT / folder / 'iranian-coffeehouse-omelette.html').read_text())
+    pages.append(p.rows)
+assert [r['attrs'] for r in pages[0]] == [r['attrs'] for r in pages[1]], 'Bilingual branches differ'
+for rows, words in zip(pages, [
+    {'egg':'تخم‌مرغ', 'mother':'مایهٔ مادر', 'onion':'پیاز زرد', 'sausage':'سوسیس گوشتی', 'beans':'لوبیا چیتی', 'fresh':'گوجهٔ رسیده', 'half':'نصف مقدار پایه', 'fat':'چربی سر دیگ'},
+    {'egg':'eggs', 'mother':'Prepared mother base', 'onion':'yellow onion', 'sausage':'meat sausage', 'beans':'pinto beans', 'fresh':'Ripe tomatoes', 'half':'half the classic', 'fat':'Fat from chilled'}]):
+    for variant in ['classic', 'shapouri', 'onion', 'sausage', 'fiery']:
+        for base in (['fresh', 'half'] if variant == 'onion' else ['fresh', 'mother']):
+            fats = ['regular', 'dizi', 'stock'] if base == 'fresh' and variant in ['classic','shapouri','fiery'] else ['regular']
+            for fat in fats:
+                text = '\n'.join(r['text'] for r in rows if visible(r,variant,base,fat))
+                assert words['egg'] in text
+                assert (words['mother'] in text) == (base == 'mother'), (variant,base,fat,text)
+                for v, word in [('onion','onion'),('sausage','sausage'),('shapouri','beans')]:
+                    assert (words[word] in text) == (variant == v), (variant,base,fat,word)
+                assert (words['fresh'] in text) == (base == 'fresh' and variant in ['classic','shapouri','fiery'])
+                assert (words['half'] in text) == (base == 'half')
+                assert (words['fat'] in text) == (fat == 'dizi')
+print('Omelette ingredient branches and bilingual parity passed')

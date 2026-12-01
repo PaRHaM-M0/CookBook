@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.31";
+const CACHE_VERSION = "cookbook-v2.8.32";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -19,6 +19,8 @@ const CORE_URLS = [
   "./assets/recipes.js",
   "./assets/ingredients.js",
   "./assets/app.js",
+  "./assets/omelette.js",
+  "./references/iranian-coffeehouse-omelette-research.fa.md",
   "./assets/culinary-units.js",
   "./assets/vendor/qrcode-generator.js",
   "./assets/pwa.js",
@@ -55,6 +57,7 @@ const CORE_URLS = [
   "./recipes/japanese-chicken-teriyaki.html",
   "./recipes/italian-seasoning.html",
   "./recipes/iranian-joojeh-chini.html",
+  "./recipes/iranian-coffeehouse-omelette.html",
   "./recipes/lacto-fermented-pizza-sauce.html",
   "./recipes/lemon-chicken-orzo-soup.html",
   "./recipes/linguine-gamberetti-zafferano.html",
@@ -99,6 +102,7 @@ const CORE_URLS = [
   "./en/recipes/japanese-chicken-teriyaki.html",
   "./en/recipes/italian-seasoning.html",
   "./en/recipes/iranian-joojeh-chini.html",
+  "./en/recipes/iranian-coffeehouse-omelette.html",
   "./en/recipes/lacto-fermented-pizza-sauce.html",
   "./en/recipes/lemon-chicken-orzo-soup.html",
   "./en/recipes/linguine-gamberetti-zafferano.html",
