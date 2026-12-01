@@ -406,3 +406,17 @@ table.ing tr.choice-inline th::before{
 html[lang="en"] table.ing tr.choice-inline th::before{content:'Choose one'}
 .table-choice-note{display:block;margin-top:5px;padding:5px 8px;border-inline-start:3px solid var(--accent);background:var(--surface-2);border-radius:4px;color:var(--ink);font-size:11.5px;font-weight:700;line-height:1.5;text-transform:none;letter-spacing:normal}
 @media print{table.ing tr.choice-inline th::before,.table-choice-note{background:#fff;color:#111;border-color:#999}}
+/* The omelette's preparation branches are confined to its own page. */
+.omelette [hidden]{display:none!important}
+.omelette .branch-panel{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.omelette .branch-panel h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.omelette .branch-panel p{margin:0 0 10px;font-size:13px;line-height:1.8;color:var(--ink-soft)}
+.omelette .mode-tabs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.omelette .mode-tab{min-height:48px}
+.omelette .article-head{margin-top:50px;padding-top:26px;border-top:2px solid var(--line)}
+.omelette .source-disclosure{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface-2)}
+.omelette .source-disclosure summary{cursor:pointer;font-weight:750;color:var(--ink)}
+.omelette .source-disclosure p{line-height:1.85}
+@media print{.omelette .branch-panel{border:1px solid #999;background:#fff}.omelette .article-head{break-before:page}}
+.omelette-selection{margin:12px 0 22px;padding:10px 14px;border-inline-start:3px solid var(--accent);background:var(--surface-2);color:var(--ink);font-size:13px;font-weight:700;line-height:1.7;border-radius:6px}
+@media print{.omelette-selection{background:white;color:black;border-color:#777}}

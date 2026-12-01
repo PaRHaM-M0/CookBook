@@ -74,6 +74,10 @@ Recipe covers use existing originals plus `-960.webp` and `-480.webp` derivative
 - Alternative recipe methods are identified at their tables. Ingredients that are combined, such as the two milks in cultured mozzarella, are labeled as a combined total rather than as alternatives.
 - Choice headings are not checklist items or search terms. Stable `data-check-key` values preserve existing ingredient checks across row reordering and both languages. Validate with `python3 tests/ingredient-choices.test.py` and rebuild the ingredient index when table labels change.
 
+## Multi-path omelette
+
+The coffeehouse omelette uses recipe-local variant, base and finishing-fat controls with URL state. Its ingredient rows and steps share the same conditional attributes, and its selected path remains visible in print. Without JavaScript, the classic fresh-tomato path is shown. Its research article follows the practical recipe; the unchanged Persian source is included for reference, with safety corrections explicitly separated from the source.
+
 ## 7. Source of truth
 
 - `assets/recipes.js` — recipes, image paths, and localized facet labels.

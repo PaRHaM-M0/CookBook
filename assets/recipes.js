@@ -114,6 +114,8 @@ const FILTERS = {
    🍲 لیست غذاها
    --------------------------------------------------------------------- */
 const RECIPES = [
+  {name: "Iranian Coffeehouse Tomato Omelette", fa: "املت قهوه خانه ای, املت قهوه‌خانه‌ای, املت گوجه, املت شاپوری, املت پیازی, سوسیس املت", desc: "املت گوجه و رب به سبک قهوه‌خانه، با مسیرهای کلاسیک، شاپوری، پیازی، سوسیس و آتشی و مقالهٔ مرجع.", desc_en: "A hearty Iranian coffeehouse tomato-and-egg skillet, with five styles and the research behind it.", page: "recipes/iranian-coffeehouse-omelette.html", image: "images/iranian-coffeehouse-omelette.webp", category: "breakfast", meal: "breakfast", cuisine: "iranian", main: "egg", time: "quick", level: "medium", tags: ["املت", "گوجه", "قهوه خانه", "شاپوری", "omelette", "tomato", "egg", "coffeehouse"], featured: false},
+
   {
     name: "Iranian-Style Joojeh Chini",
     fa: "جوجه چینی, جوجه‌چینی, مرغ بنیه, مرغ سوخاری ایرانی",
