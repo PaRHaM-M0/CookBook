@@ -11,7 +11,7 @@ Accounts of old Tehran omelette cooks—from the tight little shops of Naser Kho
 
 ### First secret: Tomato paste or fresh tomato? The five-minute sauce
 
-Oral accounts of Iranian coffeehouses describe two parallel traditions:
+As the old coffeehouse lore goes, two traditions grew up side by side:
 
 1. **The fried-paste school:** In busy coffeehouses and garages, including Amu Hooshang in Niavaran and Agha Behrouz in the bazaar’s Saray Aziziyan, the cook stands over the burner with a pair of pliers, scoops thick tomato paste from a large tin, fries it in hot oil until it just begins to darken, loosens it with a little boiling water, and cracks in the eggs.
 2. **The cooked-ahead tomato-base school:** Bazaar cooks such as Amu Hossein at Saray-e Malek, and roadside coffeehouses in the north, chop many kilograms of ripe tomatoes at daybreak and mash them thoroughly with a **wooden masher**. They simmer and fry the tomatoes with oil and paste in a big pot for hours, evaporating the free water until the base is thick and well cooked. When an order comes in, just **five spoonfuls—one small ladle—**go into the hot *ruhi* skillet. In three minutes the cook serves an omelette with the flavor of a three-hour cook.

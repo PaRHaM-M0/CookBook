@@ -93,3 +93,10 @@ assert 'qahvekhanehs' in english and 'roghan-e Kermanshahi' in english
 for warning in ('not independently verified', 'Neither seed removal', '160°F / 71°C', '3–4 days'):
     assert warning in english
 print('English archive, cultural context and safety notes passed')
+
+# The English voice stays consistent without weakening the archive's safety guidance.
+assert 'A real-deal Iranian coffeehouse skillet' in english
+assert 'Easy now—it’s served scalding hot.' in english
+assert 'As the old coffeehouse lore goes' in english
+assert 'The source claims' not in english and 'source gives no weight' not in english
+print('English coffeehouse voice passed')
