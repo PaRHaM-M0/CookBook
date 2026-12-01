@@ -83,3 +83,13 @@ for folder in ('recipes', 'en/recipes'):
     for phrase in ('ایمنی نگهداری', 'ایمنی مایهٔ مادر', '۶ قانونِ طلایی', 'فرمول اجرا روی پایهٔ ۴ تخم‌مرغ'):
         assert phrase in body, (folder, phrase)
 print('Omelette optional steps and Persian research markup passed')
+
+# Editorial polish: the English archive is optional, while its safety notes remain.
+english = (ROOT / 'en/recipes/iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+assert '<details class="research-original" open>' not in english
+assert 'Grated ripe tomato (about <span data-scale-quantity>100</span> g)' in english
+assert 'source gives no weight' not in english
+assert 'qahvekhanehs' in english and 'roghan-e Kermanshahi' in english
+for warning in ('not independently verified', 'Neither seed removal', '160°F / 71°C', '3–4 days'):
+    assert warning in english
+print('English archive, cultural context and safety notes passed')
