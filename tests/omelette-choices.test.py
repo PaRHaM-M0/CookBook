@@ -67,3 +67,19 @@ for fragment in ('The Four-Egg Ratio', 'Troubleshooting: The Old Cook', 'Renderi
 assert translation.count('## ') >= 12
 assert 'research.en.md' in (ROOT / 'sw.js').read_text()
 print('Omelette ingredient branches, research and bilingual parity passed')
+
+# The optional first cooking step belongs only to the three styles that need it.
+# The embedded Persian research is kept as semantic lists and RTL tables in both pages.
+import re
+for folder in ('recipes', 'en/recipes'):
+    html = (ROOT / folder / 'iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+    assert '<ol class="steps"><li data-variants="onion sausage fiery">' in html
+    assert '<p data-variants="classic shapouri">' not in html
+    body = html.split('<div lang="fa" dir="rtl" class="research-original-body">', 1)[1].split('</div></details>', 1)[0]
+    assert 'style="text-align: left;"' not in body
+    assert not re.search(r'(?m)^\s*(?:\* |[1-9]\. )', body), folder
+    equipment = body.split('<h4>۳. تجهیزات مورد نیاز', 1)[1].split('<h4>۴. مواد اولیه', 1)[0]
+    assert equipment.count('<ul><li><em>دلیل ') == 4
+    for phrase in ('ایمنی نگهداری', 'ایمنی مایهٔ مادر', '۶ قانونِ طلایی', 'فرمول اجرا روی پایهٔ ۴ تخم‌مرغ'):
+        assert phrase in body, (folder, phrase)
+print('Omelette optional steps and Persian research markup passed')
