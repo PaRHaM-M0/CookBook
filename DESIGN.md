@@ -65,6 +65,7 @@ Recipe covers use existing originals plus `-960.webp` and `-480.webp` derivative
 - Category cards expose their category and recipe count to assistive technology; their photographs are decorative.
 - The mobile filter sheet follows pointer drags on its centered grip and header, with expanded and resting positions and a drag-to-dismiss gesture; filter content retains native scrolling.
 - Step markers use logical spacing; recipe checklists remain operable on touch screens.
+- The custom portion input sits inside the scale pill; the unit and scale pills share a centerline, including on narrow screens. Spoon measures stay as teaspoons and tablespoons in both unit modes.
 - `prefers-reduced-motion` disables nonessential transitions.
 - Representative text-color pairs across both themes were contrast-checked; the lowest audited ratio is 4.61:1, meeting WCAG AA for normal text.
 

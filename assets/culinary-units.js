@@ -41,8 +41,8 @@
     'lb':'lb','lbs':'lb','pound':'lb','pounds':'lb','پوند':'lb',
     'ml':'ml','milliliter':'ml','milliliters':'ml','millilitre':'ml','millilitres':'ml','میلی‌لیتر':'ml',
     'l':'l','liter':'l','liters':'l','litre':'l','litres':'l','لیتر':'l',
-    'ق.چ':'us_tsp','ق چ':'us_tsp','tsp':'us_tsp','teaspoon':'us_tsp','teaspoons':'us_tsp','قاشق چای‌خوری':'us_tsp',
-    'ق.غ':'us_tbsp','ق غ':'us_tbsp','tbsp':'us_tbsp','tablespoon':'us_tbsp','tablespoons':'us_tbsp','قاشق غذاخوری':'us_tbsp',
+    'ق.چ':'us_tsp','ق چ':'us_tsp','ق.چ‌خ':'us_tsp','ق‌چ‌خ':'us_tsp','tsp':'us_tsp','teaspoon':'us_tsp','teaspoons':'us_tsp','قاشق چای‌خوری':'us_tsp','قاشق چایخوری':'us_tsp',
+    'ق.غ':'us_tbsp','ق غ':'us_tbsp','ق.غ‌خ':'us_tbsp','ق‌غ‌خ':'us_tbsp','tbsp':'us_tbsp','tablespoon':'us_tbsp','tablespoons':'us_tbsp','قاشق غذاخوری':'us_tbsp','قاشق غذا خوری':'us_tbsp',
     'metric cup':'metric_cup','metric tablespoon':'metric_tbsp','metric teaspoon':'metric_tsp','uk fl oz':'uk_fl_oz','uk fluid ounce':'uk_fl_oz','imperial fluid ounce':'uk_fl_oz','uk pint':'uk_pint','imperial pint':'uk_pint','uk quart':'uk_quart','imperial quart':'uk_quart','uk gallon':'uk_gallon','imperial gallon':'uk_gallon','c':'us_cup','cup':'us_cup','cups':'us_cup','پیمانه':'us_cup',
     'fl. oz.':'us_fl_oz','fl oz':'us_fl_oz','fluid ounce':'us_fl_oz','fluid ounces':'us_fl_oz','اونس مایع':'us_fl_oz',
     'pint':'us_pint','pints':'us_pint','پینت':'us_pint',
@@ -53,11 +53,12 @@
   const ascii = s => s.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/٫/g,'.');
   function number(s) {
     s = ascii(s).trim();
+    if (/^(?:نصف|نیم|half)$/i.test(s)) return 0.5;
     const match = s.match(/^([\d.]+)?\s*([½¼¾⅓⅔⅛⅜⅝⅞])?$/);
     return match ? (Number(match[1] || 0) + (fractions[match[2]] || 0)) : NaN;
   }
   const unitRe = Object.keys(aliases).sort((a,b) => b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\$&')).join('|');
-  const n = '(?:[0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?\\s*[½¼¾⅓⅔⅛⅜⅝⅞]?|[½¼¾⅓⅔⅛⅜⅝⅞])';
+  const n = '(?:[0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?\\s*[½¼¾⅓⅔⅛⅜⅝⅞]?|[½¼¾⅓⅔⅛⅜⅝⅞]|نصف|نیم|half)';
   const pattern = new RegExp('('+n+')(?:\\s*([–—-]|to|تا)\\s*('+n+'))?\\s*('+unitRe+')(?![a-zA-Zآ-ی‌])', 'gi');
   function format(x, fa) {
     // Keep meaningful precision for very small quantities, not zero.
@@ -66,10 +67,9 @@
   }
   function convertText(text, system, fa) {
     if (system !== 'metric' && system !== 'imperial') return text;
-    text = text.replace(/(?:نصف|نیم)(?=\s)/g, '½').replace(/\bhalf(?=\s)/gi, '½');
     return text.replace(pattern, (all, first, separator, second, label) => {
       const from = aliases[label.toLowerCase()];
-      if (!from) return all;
+      if (!from || ['us_tsp','us_tbsp','metric_tsp','metric_tbsp'].includes(from)) return all;
       const dimension = units[from][0];
       const metricSource = ['mg','g','kg','ml','l','metric_tsp','metric_tbsp','metric_cup'].includes(from);
       if ((system === 'metric') === metricSource) return all;

@@ -21,7 +21,15 @@ const {convertText} = require('../assets/culinary-units.js');
 assert.equal(convertText('1 lb', 'metric', false), '≈453.6 g');
 assert.equal(convertText('1 U.S. gallon', 'metric', false), '≈3785 ml');
 assert.equal(convertText('1 US gal', 'metric', false), '≈3785 ml');
-assert.equal(convertText('۲–۳ قاشق غذاخوری', 'metric', true), '≈۲۹٫۵۷–۴۴٫۳۶ میلی‌لیتر');
+assert.equal(convertText('۲–۳ قاشق غذاخوری', 'metric', true), '۲–۳ قاشق غذاخوری');
+for (const unit of ['teaspoon', 'teaspoons', 'tsp', 'tablespoon', 'tablespoons', 'tbsp', 'metric teaspoon', 'metric tablespoon', 'قاشق چای‌خوری', 'قاشق غذاخوری', 'ق.چ', 'ق.غ', 'ق‌چ‌خ', 'ق‌غ‌خ']) {
+  for (const system of ['metric', 'imperial']) {
+    assert.equal(convertText(`2 ${unit}`, system, false), `2 ${unit}`);
+  }
+}
+assert.equal(convertText('half teaspoon', 'metric', false), 'half teaspoon');
+assert.equal(convertText('نصف قاشق چای‌خوری', 'metric', true), 'نصف قاشق چای‌خوری');
+assert.equal(convertText('50 g (2 tablespoons)', 'metric', false), '50 g (2 tablespoons)');
 assert.equal(convertText('نصف پیمانه', 'metric', true), '≈۱۱۸٫۳ میلی‌لیتر');
 assert.equal(convertText('1 fl oz', 'metric', false), '≈29.57 ml');
 assert.equal(convertText('1 oz', 'metric', false), '≈28.35 g');

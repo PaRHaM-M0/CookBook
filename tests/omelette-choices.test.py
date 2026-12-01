@@ -46,4 +46,15 @@ for rows, words in zip(pages, [
                 assert (words['fresh'] in text) == (base == 'fresh' and variant in ['classic','shapouri','fiery'])
                 assert (words['half'] in text) == (base == 'half')
                 assert (words['fat'] in text) == (fat == 'dizi')
-print('Omelette ingredient branches and bilingual parity passed')
+# Keep the complete supplied Persian document available in-page in both languages,
+# with the added safety notices clearly distinct from the original file.
+for folder in ('recipes', 'en/recipes'):
+    page = (ROOT / folder / 'iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+    assert '<details class="research-original">' in page
+    for fragment in ('اسرارِ پشتِ پردهٔ استادکاران', 'پختِ دیگی و ماندگاریِ چندماهه',
+                     'عمل‌آوری روغن دنبه', 'چایِ قهوه‌خانه‌ایِ لب‌سوز',
+                     'کارتِ عملیاتیِ سریعِ پای گاز', '۴ تا ۶ ماه'):
+        assert fragment in page, (folder, fragment)
+    assert 'ایمنی مایهٔ مادر' in page
+assert 'مرجع این غذا را غذایی نان‌محور می‌داند' not in (ROOT / 'recipes/iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+print('Omelette ingredient branches, research and bilingual parity passed')

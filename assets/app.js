@@ -218,8 +218,8 @@ function norm(str){
         <button type="button" class="scale-btn" data-scale="0.5">0.5×</button>
         <button type="button" class="scale-btn active" data-scale="1">1×</button>
         <button type="button" class="scale-btn" data-scale="2">2×</button>
+        <label class="custom-scale"><span aria-hidden="true">×</span><input id="customScale" type="text" inputmode="decimal" placeholder="…" aria-label="${IS_EN ? "Custom scale" : "ضریب دلخواه"}"/></label>
       </div>
-      <label class="custom-scale"><input id="customScale" type="text" inputmode="decimal" placeholder="× …" aria-label="${IS_EN ? "Custom scale" : "ضریب دلخواه"}"/></label>
     </div>
     <button type="button" class="reset-checks" hidden>${IS_EN ? "Clear checks" : "پاک‌کردن تیک‌ها"}</button>
   `;
