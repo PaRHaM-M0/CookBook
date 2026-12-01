@@ -57,4 +57,13 @@ for folder in ('recipes', 'en/recipes'):
         assert fragment in page, (folder, fragment)
     assert 'ایمنی مایهٔ مادر' in page
 assert 'مرجع این غذا را غذایی نان‌محور می‌داند' not in (ROOT / 'recipes/iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+english_page = (ROOT / 'en/recipes/iranian-coffeehouse-omelette.html').read_text(encoding='utf-8')
+translation = (ROOT / 'references/iranian-coffeehouse-omelette-research.en.md').read_text(encoding='utf-8')
+assert '<div class="research-translation-body">' in english_page
+for fragment in ('The Four-Egg Ratio', 'Troubleshooting: The Old Cook', 'Rendering Tail Fat',
+                 'A Standalone Coffeehouse Mother Base', 'Four Traditional Garage and Bazaar Variations',
+                 'Scalding-Hot Ruby Coffeehouse Tea', 'Quick stove-side timeline', '4–6 months'):
+    assert fragment in translation and fragment in english_page, fragment
+assert translation.count('## ') >= 12
+assert 'research.en.md' in (ROOT / 'sw.js').read_text()
 print('Omelette ingredient branches, research and bilingual parity passed')

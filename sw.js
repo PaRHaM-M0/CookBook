@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.33";
+const CACHE_VERSION = "cookbook-v2.8.34";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -21,6 +21,7 @@ const CORE_URLS = [
   "./assets/app.js",
   "./assets/omelette.js",
   "./references/iranian-coffeehouse-omelette-research.fa.md",
+  "./references/iranian-coffeehouse-omelette-research.en.md",
   "./assets/culinary-units.js",
   "./assets/vendor/qrcode-generator.js",
   "./assets/pwa.js",
