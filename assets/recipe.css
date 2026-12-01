@@ -446,7 +446,14 @@ html[lang="en"] table.ing tr.choice-inline th::before{content:'Choose one'}
   .ing-tools .custom-scale input{width:26px}
   .ing-tools .unit-btn{padding-inline:4px;font-size:9px}
 }
-.ing-tools .scale-group,.ing-tools .unit-wrap{min-height:42px}
-.ing-tools .scale-btn,.ing-tools .unit-btn{min-height:36px}
-.ing-tools .custom-scale{min-height:36px}
-.ing-tools .custom-scale input{min-height:34px}
+.ing-tools .scale-group,.ing-tools .unit-wrap{min-height:36px}
+.ing-tools .scale-btn,.ing-tools .unit-btn{min-height:30px}
+.ing-tools .custom-scale{min-height:30px}
+.ing-tools .custom-scale input{min-height:28px}
+.omelette .research-translation-body{min-width:0;overflow-wrap:anywhere;line-height:1.95;color:var(--ink-soft)}
+.omelette .research-translation-body h1,.omelette .research-translation-body h2,.omelette .research-translation-body h3,.omelette .research-translation-body h4{color:var(--ink);margin:24px 0 12px;line-height:1.5}
+.omelette .research-translation-body p,.omelette .research-translation-body li{margin:10px 0;line-height:1.95;text-align:justify}
+.omelette .research-translation-body ul,.omelette .research-translation-body ol{padding-inline-start:24px}
+.omelette .research-translation-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:13px}
+.omelette .research-translation-body th,.omelette .research-translation-body td{padding:9px;border:1px solid var(--line);vertical-align:top;text-align:start;min-width:100px}
+@media print{.omelette .research-translation-body{color:#111}}
