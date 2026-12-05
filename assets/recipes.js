@@ -114,6 +114,7 @@ const FILTERS = {
    🍲 لیست غذاها
    --------------------------------------------------------------------- */
 const RECIPES = [
+  {name: "Pasta with Fresh Tomatoes", fa: "پاستا با گوجه تازه, اسپاگتی گوجه و ریحان, لینگوئینی", desc: "پاستای ساده با سس سریع گوجهٔ تازه، سیر و ریحان.", desc_en: "Spaghetti or linguine with quick fresh tomato, garlic and basil sauce.", page: "recipes/pasta-with-fresh-tomatoes.html", image: "images/fresh-tomato-pasta.webp", category: "pasta", meal: "dinner", cuisine: "italian", main: "veggie", time: "medium", level: "easy", tags: ["پاستا", "گوجه", "ریحان", "pasta", "tomato", "basil", "spaghetti", "linguine"], featured: false},
   {name: "Iranian Coffeehouse Tomato Omelette", fa: "املت قهوه خانه ای, املت قهوه‌خانه‌ای, املت گوجه, املت شاپوری, املت پیازی, سوسیس املت", desc: "املت گوجه و رب به سبک قهوه‌خانه، با مسیرهای کلاسیک، شاپوری، پیازی، سوسیس و آتشی و مقالهٔ مرجع.", desc_en: "A hearty Iranian coffeehouse tomato-and-egg skillet, with five styles and the research behind it.", page: "recipes/iranian-coffeehouse-omelette.html", image: "images/iranian-coffeehouse-omelette.webp", category: "breakfast", meal: "breakfast", cuisine: "iranian", main: "egg", time: "quick", level: "medium", tags: ["املت", "گوجه", "قهوه خانه", "شاپوری", "omelette", "tomato", "egg", "coffeehouse"], featured: false},
 
   {
