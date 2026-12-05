@@ -411,7 +411,7 @@ function norm(str){
       let n;
       while ((n = walker.nextNode())) nodes.push(n);
       nodes.forEach((tn) => {
-        if (factor !== 1) tn.nodeValue = scaleTextNode(tn.nodeValue, factor);
+        if (factor !== 1 && !tn.parentElement.closest("[data-no-scale]")) tn.nodeValue = scaleTextNode(tn.nodeValue, factor);
         if (specificScale && IS_EN) tn.nodeValue = tn.nodeValue.replace(/\b2 cup\b/g, "2 cups");
         if (window.CookBookUnits) tn.nodeValue = window.CookBookUnits.convertText(tn.nodeValue, unitSystem, !IS_EN);
       });
@@ -419,6 +419,7 @@ function norm(str){
     recipeQuantities.forEach(el => { el.textContent = factor === 1 ? el.dataset.scaleOriginal : scaleTextNode(el.dataset.scaleOriginal, factor); });
     recipeAlternates.forEach(el => { el.textContent = factor === 0.5 ? el.dataset.scaleHalf : factor === 2 ? el.dataset.scaleDouble : factor === 1 ? el.dataset.scaleOriginal : scaleTextNode(el.dataset.scaleOriginal, factor); });
     recipeUnits.forEach(el => { el.textContent = el.dataset.scaleUnit + (factor > 1 ? 's' : ''); });
+    document.dispatchEvent(new CustomEvent("cookbook:scale", { detail: { factor } }));
     $$(".scale-btn", toolsBar).forEach((b) => {
       b.classList.toggle("active", Number(b.dataset.scale) === factor);
     });
