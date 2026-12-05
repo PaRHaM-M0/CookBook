@@ -85,3 +85,30 @@ for prefix in ('', 'en/'):
         assert '<span data-scale-quantity>۳۰</span> گرم برگ ریحان' in tuna
         assert bacon.count('<span data-scale-quantity>۵</span> گرم') >= 2
 print('Pizza sauces, tuna pesto and curing quantities covered')
+
+for prefix in ('', 'en/'):
+    burrito = (ROOT / prefix / 'recipes/modular-burrito-encyclopedia.html').read_text()
+    burger = (ROOT / prefix / 'recipes/grand-unified-burger.html').read_text()
+    pizza = (ROOT / prefix / 'recipes/neapolitan-pizza.html').read_text()
+    tuna = (ROOT / prefix / 'recipes/tunakado.html').read_text()
+    guide = (ROOT / prefix / 'recipes/pizza-toppings.html').read_text()
+    assert '<table class="ing" data-no-scale>' in burrito
+    assert burrito.count('data-scale-quantity') > 100
+    assert 'data-no-scale' in tuna and 'data-no-scale' in pizza
+    assert '<div class="ing-card" data-no-scale>' in guide
+    assert ('160°F (71°C)' in burger if prefix else '۷۱ درجهٔ سانتی‌گراد (۱۶۰°F)' in burger)
+    assert ('<span data-scale-quantity>385</span>' in burger if prefix else '<span data-scale-quantity>۳۸۵</span>' in burger)
+assert '!tn.parentElement.closest("[data-no-scale]")' in (ROOT / 'assets/app.js').read_text()
+print('Modular batches, fixed per-piece tables and safe ground-beef temperatures covered')
+for prefix in ('', 'en/'):
+    pinwheels = (ROOT / prefix / 'recipes/sausage-cheese-pinwheels.html').read_text()
+    sauces = (ROOT / prefix / 'recipes/fast-food-sauce-copycat-collection.html').read_text()
+    assert 'data-no-scale' in pinwheels
+    assert ('Serves <span data-scale-quantity>12</span>' in sauces if prefix else '<span data-scale-quantity>۱۲</span> سرو' in sauces)
+print('Serving yields and fixed package sizes covered')
+assert 'cookbook:scale' in (ROOT / 'assets/app.js').read_text()
+for prefix in ('', 'en/'):
+    burger = (ROOT / prefix / 'recipes/grand-unified-burger.html').read_text()
+    assert "document.addEventListener('cookbook:scale'" in burger
+    assert 'renderStats(currentMode)' in burger
+print('Interactive burger mode and portion scale stay synchronized')
