@@ -68,3 +68,20 @@ for prefix in ('', 'en/'):
     assert ('270 g' in neapolitan if prefix else '۲۷۰ گرمی' in neapolitan)
     assert ('<span data-scale-quantity>221</span>' in neapolitan if prefix else '<span data-scale-quantity>۲۲۱</span>' in neapolitan)
 print('Pizza batch quantities and fixed per-piece weights covered')
+
+for prefix in ('', 'en/'):
+    pizza = (ROOT / prefix / 'recipes/neapolitan-pizza.html').read_text()
+    tuna = (ROOT / prefix / 'recipes/tunakado.html').read_text()
+    bacon = (ROOT / prefix / 'recipes/porchetta-bacon.html').read_text()
+    if prefix:
+        assert '<span data-scale-quantity>400</span> g firm' in pizza
+        assert '<span data-scale-quantity>60</span> to <span data-scale-quantity>80</span> g' in pizza
+        assert '<span data-scale-quantity>30</span> g washed' in tuna
+        assert '<span data-scale-quantity>5.0</span> grams' in bacon
+        assert '<span data-scale-quantity>5</span> g Prague' in bacon
+    else:
+        assert '<span data-scale-quantity>۴۰۰</span> گرم گوجه' in pizza
+        assert '<span data-scale-quantity>۶۰</span> الی <span data-scale-quantity>۸۰</span> گرم' in pizza
+        assert '<span data-scale-quantity>۳۰</span> گرم برگ ریحان' in tuna
+        assert bacon.count('<span data-scale-quantity>۵</span> گرم') >= 2
+print('Pizza sauces, tuna pesto and curing quantities covered')
