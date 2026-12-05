@@ -54,3 +54,17 @@ for folder, per_piece in [('recipes', 'بخش ۳ اونسی (۸۵ گرمی)'), (
     html = (ROOT / folder / 'low-calorie-high-protein-double-smash-cheeseburger.html').read_text(encoding='utf-8')
     assert per_piece in html
 print('Per-pack examples and per-piece weights remain fixed')
+
+# Batch totals scale independently of fixed temperatures and per-pizza weights.
+for prefix in ('', 'en/'):
+    caesar = (ROOT / prefix / 'recipes/classic-caesar-salad.html').read_text()
+    detroit = (ROOT / prefix / 'recipes/detroit-style-pizza.html').read_text()
+    stuffed = (ROOT / prefix / 'recipes/stuffed-crust-pizza.html').read_text()
+    neapolitan = (ROOT / prefix / 'recipes/neapolitan-pizza.html').read_text()
+    for page in (caesar, detroit, stuffed, neapolitan):
+        assert page.count('data-scale-quantity') >= 10
+    assert ('360 g / 1½ cups' in detroit if prefix else '۳۶۰ گرم' in detroit)
+    assert ('438 g' in stuffed if prefix else '۴۳۸ گرمی' in stuffed)
+    assert ('270 g' in neapolitan if prefix else '۲۷۰ گرمی' in neapolitan)
+    assert ('<span data-scale-quantity>221</span>' in neapolitan if prefix else '<span data-scale-quantity>۲۲۱</span>' in neapolitan)
+print('Pizza batch quantities and fixed per-piece weights covered')
