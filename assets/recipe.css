@@ -457,3 +457,4 @@ html[lang="en"] table.ing tr.choice-inline th::before{content:'Choose one'}
 .omelette .research-translation-body table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:13px}
 .omelette .research-translation-body th,.omelette .research-translation-body td{padding:9px;border:1px solid var(--line);vertical-align:top;text-align:start;min-width:100px}
 @media print{.omelette .research-translation-body{color:#111}}
+@media (min-width: 761px){.r-hero .fa-sub{max-width:none;text-align:justify}}

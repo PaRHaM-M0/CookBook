@@ -350,8 +350,48 @@ function norm(str){
     });
   }
 
+  // Mark only explicit serving/yield counts. Never infer temperatures, per-piece
+  // weights, cooking times or equipment dimensions from arbitrary prose.
+  if (!fixedBatch) {
+    const count = /[0-9۰-۹]+(?:[.,٫][0-9۰-۹]+)?/g;
+    const itemAfter = /^\s*(?:(?:to|تا|–|-)\s*[0-9۰-۹]+\s*)?(?:نفر|سرو|وعده|عدد|برش|سالاد|ساندویچ|پیتزا|بوریتو|برگر|نوشیدنی|قرص|servings?\b|people\b|portions?\b|pieces?\b|slices?\b|burgers?\b|sandwiches\b|pizzas?\b|drinks?\b|flapjacks?\b|pancakes?\b|batches\b|balls\b|boule\b)/i;
+    const yieldLabel = /^(?:مقدار|تعداد سرو|سرو|خروجی(?: نهایی| استاندارد| دقیق)?|yield|base yield|final yield|serves|servings)$/i;
+    const targets = [];
+    document.querySelectorAll('.r-stat').forEach(stat => {
+      const key = stat.querySelector('.k'), value = stat.querySelector('.v');
+      if (key && value && yieldLabel.test(key.textContent.trim())) targets.push([value, true]);
+    });
+    document.querySelectorAll('table.ing caption').forEach(caption => targets.push([caption, false]));
+    targets.forEach(([root, allowFirst]) => {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = []; let node;
+      while ((node = walker.nextNode())) nodes.push(node);
+      let first = true;
+      nodes.forEach(textNode => {
+        if (textNode.parentElement.closest('[data-scale-quantity], [data-scale-half], [data-no-scale]')) return;
+        const text = textNode.nodeValue, ranges = []; let match;
+        count.lastIndex = 0;
+        while ((match = count.exec(text))) {
+          const before = text.slice(0, match.index), after = text.slice(count.lastIndex);
+          const hasRangeBefore = /(?:–|-|\bto|تا)\s*$/.test(before);
+          const perItem = /(?:هر|each|per)\s*$/i.test(before);
+          const forbidden = /^\s*(?:g(?:ram)?s?\b|kg\b|oz\b|ml\b|cm\b|mm\b|inch|گرم|کیلو|میلی|سانتی|اینچ|درجه|%|٪)/i.test(after);
+          const firstCount = allowFirst && first && !forbidden && !perItem;
+          if (!perItem && !forbidden && (firstCount || itemAfter.test(after) || (hasRangeBefore && itemAfter.test(after)))) ranges.push([match.index, count.lastIndex]);
+          first = false;
+        }
+        if (!ranges.length) return;
+        const frag = document.createDocumentFragment(); let pos = 0;
+        ranges.forEach(([start, end]) => {
+          frag.appendChild(document.createTextNode(text.slice(pos, start)));
+          const span = document.createElement('span'); span.dataset.scaleQuantity = ''; span.textContent = text.slice(start, end); frag.appendChild(span); pos = end;
+        });
+        frag.appendChild(document.createTextNode(text.slice(pos))); textNode.replaceWith(frag);
+      });
+    });
+  }
   amtCells.forEach((td) => { td.dataset.rawHtml = td.innerHTML; });
-  const recipeQuantities = specificScale ? $$('[data-scale-quantity]') : [];
+  const recipeQuantities = fixedBatch ? [] : $$('[data-scale-quantity]');
   const recipeAlternates = specificScale ? $$('[data-scale-half][data-scale-double]') : [];
   const recipeUnits = specificScale ? $$('[data-scale-unit]') : [];
   recipeQuantities.forEach(el => { el.dataset.scaleOriginal = el.textContent; });
