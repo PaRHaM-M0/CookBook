@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.37";
+const CACHE_VERSION = "cookbook-v2.8.38";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -33,6 +33,8 @@ const CORE_URLS = [
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-64.png",
+  "./recipes/pasta-with-fresh-tomatoes.html",
+  "./en/recipes/pasta-with-fresh-tomatoes.html",
   "./recipes/30-minute-pub-burger.html",
   "./recipes/bellyfull-chicken-alfredo.html",
   "./recipes/cheesy-potato-thing.html",
