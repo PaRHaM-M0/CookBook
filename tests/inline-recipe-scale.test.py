@@ -1,0 +1,56 @@
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RECIPES = {
+    'harira': (['۳', '۷۱۰', '۸٫۵'], ['3', '710', '8.5']),
+    'lemon-chicken-orzo-soup': (['۲', '۶', '¼'], ['2', '6', '¼']),
+    'homemade-ricotta': (['¼'], ['¼']),
+    'italian-seasoning': (['۱', '½', '¼'], ['1', '½', '¼']),
+    'poolish-pizza-dough': (['۲۰۰', '۳۰۰', '۵۰۰'], ['200', '300', '500']),
+    'sourdough': (['۳۰۰', '۴۰۰', '۸'], ['300', '400', '8']),
+    'low-calorie-high-protein-double-smash-cheeseburger': (['۶۸۰', '۸', '۴'], ['680', '8', '4']),
+    'chicken-alfredo-garlic-bread': (['۲۱۰', '۳۰'], ['210', '30']),
+    'chicken-65': (['۲', '۳'], ['1', '½']),
+    'perfect-pancakes': (['۳۸۶', '۳۰۰', '۳۵'], ['386', '300', '35']),
+    'lacto-fermented-pizza-sauce': (['۱۰۰۰', '۲۰'], ['1000', '20']),
+    'bellyfull-chicken-alfredo': (['۴۲۰', '۶۰'], ['420', '60']),
+    'chicken-mushroom-alfredo': (['۴۲۰', '۶۰'], ['420', '60']),
+}
+
+class Quantities(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.values = []
+    def handle_starttag(self, tag, attrs):
+        if self.depth:
+            self.depth += 1
+        elif dict(attrs).get('data-scale-quantity') is not None or any(k == 'data-scale-quantity' for k, _ in attrs):
+            self.depth = 1
+    def handle_endtag(self, tag):
+        if self.depth:
+            self.depth -= 1
+    def handle_data(self, data):
+        if self.depth:
+            self.values.append(data.strip())
+
+for name, langs in RECIPES.items():
+    for folder, expected in zip(('recipes', 'en/recipes'), langs):
+        p = Quantities()
+        p.feed((ROOT / folder / f'{name}.html').read_text(encoding='utf-8'))
+        for value in expected:
+            assert value in p.values, (name, folder, value, p.values)
+        # Scaling annotations must contain quantities, never temperatures or time units.
+        assert all('°' not in value and 'دقیقه' not in value and 'minute' not in value for value in p.values)
+print('Audited inline scaling markers present in both languages')
+
+# Per-package examples and per-patty weights must stay fixed while the batch scales.
+for folder, anchor in [('recipes', 'فرمول هر بسته‌ی ۲۰۰ گرمی'), ('en/recipes', 'Per 200 g Pack Formula')]:
+    html = (ROOT / folder / 'chicken-mushroom-alfredo.html').read_text(encoding='utf-8')
+    section = html.split(anchor, 1)[1].split('</li>', 1)[0]
+    assert 'data-scale-quantity' not in section, folder
+for folder, per_piece in [('recipes', 'بخش ۳ اونسی (۸۵ گرمی)'), ('en/recipes', '3-ounce (85 g) portions')]:
+    html = (ROOT / folder / 'low-calorie-high-protein-double-smash-cheeseburger.html').read_text(encoding='utf-8')
+    assert per_piece in html
+print('Per-pack examples and per-piece weights remain fixed')
