@@ -1,8 +1,25 @@
 /* ============================================================================
    CookBook v8 "LANDSCAPE GREEN"
    Misty field canvas, leaf-green controls, warm sunlit highlights and a lifted
-   forest dark mode. Persian: Vazirmatn; Latin: Plus Jakarta Sans.
+   forest dark mode. Persian: Vazirmatn; Latin: Barlow.
    ========================================================================== */
+
+/* Self-hosted fonts: Barlow for Latin glyphs, Vazirmatn for Persian and Arabic glyphs. */
+@font-face{font-family:"Vazirmatn";src:url("fonts/Vazirmatn.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Light.woff2") format("woff2");font-style:normal;font-weight:300;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-LightItalic.woff2") format("woff2");font-style:italic;font-weight:300;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Medium.woff2") format("woff2");font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-MediumItalic.woff2") format("woff2");font-style:italic;font-weight:500;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-SemiBold.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-SemiBoldItalic.woff2") format("woff2");font-style:italic;font-weight:600;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-BoldItalic.woff2") format("woff2");font-style:italic;font-weight:700;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-ExtraBold.woff2") format("woff2");font-style:normal;font-weight:800;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-ExtraBoldItalic.woff2") format("woff2");font-style:italic;font-weight:800;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-Black.woff2") format("woff2");font-style:normal;font-weight:900;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";src:url("fonts/Barlow-BlackItalic.woff2") format("woff2");font-style:italic;font-weight:900;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-22FF,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
   /* landscape: sky haze, meadow paper, and soft earthen edges */
@@ -43,8 +60,8 @@
   --card:var(--surface);
 
   /* type */
-  --sans:"Vazirmatn",ui-sans-serif,system-ui,sans-serif;
-  --latin:"Plus Jakarta Sans","Barlow","Vazirmatn",ui-sans-serif,system-ui,sans-serif;
+  --sans:"Barlow","Vazirmatn",ui-sans-serif,system-ui,sans-serif;
+  --latin:var(--sans);
   --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;
 
   --fs-display:clamp(30px,3.6vw,44px);
