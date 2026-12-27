@@ -791,10 +791,10 @@ const RECIPES = [
   },
 
   {
-    name: "Fast Food & Dipping Sauce Collection — 10 Sauces",
-    fa: "مجموعه سس های Fast Food, سس رستورانی, Creamy Garlic Aioli, Garlic Aioli, Hot Honey, Chile de Árbol, سس McDonald’s, سس Popeyes, سس Raising Cane’s, سس Wendy’s, سس Whataburger, سس Taco Bell, سس KFC, مایونز خانگی",
-    desc: "۱۰ سس در یک صفحه‌ی تعاملی: هشت فرمول کامل <span class='en'>Fast Food Sauce Copycat</span> از <span class='en'>Joshua&nbsp;Weissman</span> — <span class='en'>Sweet &amp; Sour</span>، <span class='en'>Blackened Ranch</span>، <span class='en'>Cane’s Sauce</span>، <span class='en'>Honey BBQ</span>، <span class='en'>Spicy Ketchup</span>، <span class='en'>Mayonnaise</span>، <span class='en'>Fire Sauce</span> و <span class='en'>KFC Sauce</span> — به‌اضافه‌ی <span class='en'>Hot Honey</span> با <span class='en'>Chile de Árbol</span> و <span class='en'>Creamy Garlic Aioli</span>.",
-    desc_en: "Ten sauces in one live-switching guide: eight Joshua Weissman fast-food copycats—McDonald’s Sweet & Sour, Popeyes Blackened Ranch, Raising Cane’s Sauce, Wendy’s Honey BBQ, Whataburger Spicy Ketchup, Easy Mayonnaise, Taco Bell Fire Sauce, and KFC Sauce—plus Chile de Árbol Hot Honey and Creamy Garlic Aioli.",
+    name: "Fast Food & Dipping Sauce Collection — 11 Sauces",
+    fa: "مجموعه سس های Fast Food, سس رستورانی, سس پتی ملت, سس پیاز کاراملی, Patty Melt Sauce, Creamy Garlic Aioli, Garlic Aioli, Hot Honey, Chile de Árbol, سس McDonald’s, سس Popeyes, سس Raising Cane’s, سس Wendy’s, سس Whataburger, سس Taco Bell, سس KFC, مایونز خانگی",
+    desc: "۱۱ سس در یک صفحه‌ی تعاملی: هشت فرمول کامل <span class='en'>Fast Food Sauce Copycat</span> از <span class='en'>Joshua&nbsp;Weissman</span> — <span class='en'>Sweet &amp; Sour</span>، <span class='en'>Blackened Ranch</span>، <span class='en'>Cane’s Sauce</span>، <span class='en'>Honey BBQ</span>، <span class='en'>Spicy Ketchup</span>، <span class='en'>Mayonnaise</span>، <span class='en'>Fire Sauce</span> و <span class='en'>KFC Sauce</span> — به‌اضافه‌ی <span class='en'>Hot Honey</span> با <span class='en'>Chile de Árbol</span> و <span class='en'>Creamy Garlic Aioli</span> و سس پتی ملت با پیاز کاراملی.",
+    desc_en: "Eleven sauces in one live-switching guide: eight Joshua Weissman fast-food copycats—McDonald’s Sweet & Sour, Popeyes Blackened Ranch, Raising Cane’s Sauce, Wendy’s Honey BBQ, Whataburger Spicy Ketchup, Easy Mayonnaise, Taco Bell Fire Sauce, and KFC Sauce—plus Chile de Árbol Hot Honey, Creamy Garlic Aioli, and caramelized-onion Patty Melt Sauce.",
     page: "recipes/fast-food-sauce-copycat-collection.html",
     image: "images/fast-food-sauce-copycat-collection.webp",
     category: "basics",
@@ -803,7 +803,7 @@ const RECIPES = [
     main: "veggie",
     time: "quick",
     level: "easy",
-    tags: ["سس","چاشنی","مایونز","سس سیر","سس رستورانی","fast food sauce","dipping sauce","copycat sauce","sweet and sour","blackened ranch","canes sauce","honey bbq","spicy ketchup","mayonnaise","fire sauce","kfc sauce","hot honey","creamy garlic aioli","garlic aioli","chile de arbol","guajillo","ancho","joshua weissman"],
+    tags: ["سس","چاشنی","مایونز","سس سیر","سس رستورانی","fast food sauce","dipping sauce","copycat sauce","sweet and sour","blackened ranch","canes sauce","honey bbq","spicy ketchup","mayonnaise","fire sauce","kfc sauce","hot honey","creamy garlic aioli","garlic aioli","patty melt sauce","caramelized onion sauce","سس پتی ملت","chile de arbol","guajillo","ancho","joshua weissman"],
     featured: true,
   },
 
