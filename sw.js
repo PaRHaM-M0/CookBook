@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.46";
+const CACHE_VERSION = "cookbook-v2.8.47";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -12,7 +12,7 @@ const CORE_URLS = [
   "./en/",
   "./en/index.html",
   "./manifest.json",
-  "./assets/theme.css",
+  "./assets/theme.css?v=2.8.47",
   "./assets/fonts/Barlow-Black.woff2",
   "./assets/fonts/Barlow-BlackItalic.woff2",
   "./assets/fonts/Barlow-Bold.woff2",
@@ -180,7 +180,9 @@ self.addEventListener("activate", (event) => {
 
 async function staleWhileRevalidate(request, cacheName, event) {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request, { ignoreSearch: true }) ||
+  // Versioned stylesheets must never resolve to a different cached version.
+  const matchOptions = new URL(request.url).pathname.endsWith("/assets/theme.css") ? {} : { ignoreSearch: true };
+  const cached = await cache.match(request, matchOptions) ||
     (cacheName === IMAGE_CACHE ? await (await caches.open(STATIC_CACHE)).match(request, { ignoreSearch: true }) : null);
   const network = fetch(request).then(async (response) => {
     if (response && (response.status === 200 || response.type === "opaque")) {
