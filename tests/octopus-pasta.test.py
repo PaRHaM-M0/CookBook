@@ -25,8 +25,8 @@ for prefix in ('','en/'):
     assert page.cells.count('250 ml' if prefix else '۲۵۰ میلی‌لیتر')==2
     assert s.count('class="choice-heading"')==2 and s.count('class="choice-option"')==4
     assert 'data-no-scale' in s and 'data-scale-quantity' in s and 'data-specific-scale' in s
-    assert 'octopus-pasta-480.webp' in s and 'octopus-pasta-960.webp' in s
+    assert 'octopus-pasta-soft-480.webp' in s and 'octopus-pasta-soft-960.webp' in s
     for time in (('24 hours','1–1½ hours','30 minutes','1–2 minutes') if prefix else ('۲۴ ساعت','۱ تا ۱½ ساعت','۳۰ دقیقه','۱ تا ۲ دقیقه')):assert time in s,(prefix,time)
-for f in ('octopus-pasta.webp','octopus-pasta-480.webp','octopus-pasta-960.webp'):assert (ROOT/'images'/f).is_file()
+for f in ('octopus-pasta-soft.webp','octopus-pasta-soft-480.webp','octopus-pasta-soft-960.webp'):assert (ROOT/'images'/f).is_file()
 assert 'octopus-pasta-spicy-tomato.html' in (ROOT/'sw.js').read_text()
 print('Octopus pasta bilingual ingredients, source and times passed')
