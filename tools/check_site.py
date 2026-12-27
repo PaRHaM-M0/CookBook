@@ -94,7 +94,7 @@ else:
             errors.append(f'recipe metadata has missing image: {recipe["image"]}')
 
 sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
-cached = set(re.findall(r'"(\./[^"?#]+)"', sw))
+cached = {urlsplit(url).path for url in re.findall(r'"(\./[^"#]+)"', sw)}
 for url in sorted(cached):
     if url != './' and not (ROOT / url).exists():
         errors.append(f'sw.js: missing {url}')

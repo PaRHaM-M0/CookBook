@@ -21,5 +21,9 @@ for page in ROOT.rglob('*.html'):
     if '.git' in page.parts: continue
     text = page.read_text()
     assert 'fonts.googleapis.com' not in text and 'fonts.gstatic.com' not in text, page
-    assert 'assets/theme.css' in text, page
+    assert 'assets/theme.css?v=2.8.47' in text, page
 print('Self-hosted Barlow and Vazirmatn fonts, offline cache and site pages passed')
+
+assert '"./assets/theme.css?v=2.8.47"' in sw
+assert 'pathname.endsWith("/assets/theme.css") ? {} : { ignoreSearch: true }' in sw
+assert 'table,button,input,select,textarea,optgroup,option,kbd,code,samp,pre{font-family:inherit}' in css
