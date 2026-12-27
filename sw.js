@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.45";
+const CACHE_VERSION = "cookbook-v2.8.46";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -13,6 +13,21 @@ const CORE_URLS = [
   "./en/index.html",
   "./manifest.json",
   "./assets/theme.css",
+  "./assets/fonts/Barlow-Black.woff2",
+  "./assets/fonts/Barlow-BlackItalic.woff2",
+  "./assets/fonts/Barlow-Bold.woff2",
+  "./assets/fonts/Barlow-BoldItalic.woff2",
+  "./assets/fonts/Barlow-ExtraBold.woff2",
+  "./assets/fonts/Barlow-ExtraBoldItalic.woff2",
+  "./assets/fonts/Barlow-Italic.woff2",
+  "./assets/fonts/Barlow-Light.woff2",
+  "./assets/fonts/Barlow-LightItalic.woff2",
+  "./assets/fonts/Barlow-Medium.woff2",
+  "./assets/fonts/Barlow-MediumItalic.woff2",
+  "./assets/fonts/Barlow-Regular.woff2",
+  "./assets/fonts/Barlow-SemiBold.woff2",
+  "./assets/fonts/Barlow-SemiBoldItalic.woff2",
+  "./assets/fonts/Vazirmatn.woff2",
   "./assets/home.css",
   "./assets/chef-hat.png",
   "./assets/recipe.css",
@@ -207,8 +222,5 @@ self.addEventListener("fetch", (event) => {
   if (url.origin === self.location.origin) {
     event.respondWith(staleWhileRevalidate(request, request.destination === "image" ? IMAGE_CACHE : STATIC_CACHE, event));
     return;
-  }
-  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHE, event));
   }
 });
