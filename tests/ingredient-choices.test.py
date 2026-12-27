@@ -24,7 +24,7 @@ class Rows(HTMLParser):
         if tag == 'tr': self.in_row = False
         if tag == 'table': self.in_table = False
 
-for name in ('homemade-mozzarella', 'neapolitan-pizza', 'poolish-pizza-dough',
+for name in ('french-sourdough-baguettes', 'homemade-mozzarella', 'neapolitan-pizza', 'poolish-pizza-dough',
              'herb-compound-butter', 'classic-caesar-salad', 'grand-unified-burger', 'detroit-style-pizza'):
     versions = []
     for folder in ('recipes', 'en/recipes'):
