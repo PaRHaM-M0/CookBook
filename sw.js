@@ -1,7 +1,7 @@
 /* PaRHaM's CookBook! — Two-Tier Resilient Service Worker (FA + EN)
    Tier 1 (CORE_URLS): lightweight shell + all HTML/CSS/JS/icons cached atomically on install.
    Photos are cached on demand in a separate persistent cache; core install stays lightweight. */
-const CACHE_VERSION = "cookbook-v2.8.49";
+const CACHE_VERSION = "cookbook-v2.8.50";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const IMAGE_CACHE = "cookbook-images-v1";
@@ -91,6 +91,7 @@ const CORE_URLS = [
   "./recipes/robuchon-pomme-puree.html",
   "./recipes/sausage-cheese-pinwheels.html",
   "./recipes/scialatielli-gamberi.html",
+  "./recipes/octopus-pasta-spicy-tomato.html",
   "./recipes/french-sourdough-baguettes.html",
   "./recipes/sourdough.html",
   "./recipes/stuffed-crust-pizza.html",
@@ -137,6 +138,7 @@ const CORE_URLS = [
   "./en/recipes/robuchon-pomme-puree.html",
   "./en/recipes/sausage-cheese-pinwheels.html",
   "./en/recipes/scialatielli-gamberi.html",
+  "./en/recipes/octopus-pasta-spicy-tomato.html",
   "./en/recipes/french-sourdough-baguettes.html",
   "./en/recipes/sourdough.html",
   "./en/recipes/stuffed-crust-pizza.html",
