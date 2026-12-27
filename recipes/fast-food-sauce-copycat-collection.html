@@ -29,6 +29,10 @@
   body[data-sauce="hot-honey"] .only-sauce:not(.s-hot-honey){display:none!important}
   body[data-sauce="garlic-aioli"] .only-sauce:not(.s-garlic-aioli){display:none!important}
   body[data-sauce="patty-melt"] .only-sauce:not(.s-patty-melt){display:none!important}
+  /* English TOC links must retain the pill's flex alignment in RTL. */
+  .toc a.en{display:inline-flex;align-items:center}
+  /* The guide covers chile peppers, including cayenne and smoked paprika. */
+  body:not([data-sauce="all"]):not([data-sauce="blackened-ranch"]):not([data-sauce="honey-bbq"]):not([data-sauce="spicy-ketchup"]):not([data-sauce="fire"]):not([data-sauce="kfc"]):not([data-sauce="hot-honey"]) .chile-guide-only{display:none!important}
   .guide-wrap{overflow-x:auto;margin:18px 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
   table.guide{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
   table.guide th,table.guide td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
@@ -53,7 +57,7 @@
 <button class="mode-tab" data-set-sauce="kfc" type="button"><strong class="en">KFC Sauce</strong><small>آماده‌سازی ۵ دقیقه · پخت ۵ دقیقه · <span data-scale-quantity>۱۶</span> سرو</small></button>
 <button class="mode-tab" data-set-sauce="hot-honey" type="button"><strong class="en">Hot Honey — Chile de Árbol</strong><small>آماده‌سازی ۵ دقیقه · پخت ۵ دقیقه · <span class="en">Dried-Chile Infusion</span></small></button>
 <button class="mode-tab" data-set-sauce="garlic-aioli" type="button"><strong class="en">Creamy Garlic Aioli</strong><small>حدود <span data-scale-quantity>¾</span> پیمانه · آماده‌سازی ۱۰ دقیقه + ۳۰ دقیقه سرمایش</small></button>
-<button class="mode-tab" data-set-sauce="patty-melt" type="button"><strong>سس پتی ملت با پیاز کاراملی</strong><small>پخت پیاز ۳۰ دقیقه · خنک‌کردن پیش از مخلوط‌کردن</small></button></div></div>
+<button class="mode-tab" data-set-sauce="patty-melt" type="button"><strong class="en">Caramelized Onion Patty Melt Sauce</strong><small>پخت پیاز ۳۰ دقیقه · خنک‌کردن پیش از مخلوط‌کردن</small></button></div></div>
 <div class="toc"><a href="#equipment">تجهیزات</a>
 <a class="only-sauce s-sweet-sour en" href="#sweet-sour">McDonald’s Sweet & Sour</a>
 <a class="only-sauce s-blackened-ranch en" href="#blackened-ranch">Popeyes Blackened Ranch</a>
@@ -65,8 +69,8 @@
 <a class="only-sauce s-kfc en" href="#kfc">KFC Sauce</a>
 <a class="only-sauce s-hot-honey en" href="#hot-honey">Hot Honey — Chile de Árbol</a>
 <a class="only-sauce s-garlic-aioli en" href="#garlic-aioli">Creamy Garlic Aioli</a>
-<a class="only-sauce s-patty-melt" href="#patty-melt">سس پتی ملت با پیاز کاراملی</a>
-<a href="#chile-guide">راهنمای <span class="en">Chile</span></a>
+<a class="only-sauce s-patty-melt en" href="#patty-melt">Caramelized Onion Patty Melt Sauce</a>
+<a class="chile-guide-only" href="#chile-guide">راهنمای <span class="en">Chile</span></a>
 <a href="#storage">نگهداری و ماندگاری</a></div>
 <div class="r-body"><aside class="r-aside"><div class="ing-card"><h3>مواد اولیه</h3><p class="note"><b>فرمول‌های مستقل:</b> هر جدول خروجی منبع خودش را حفظ می‌کند. با انتخابگر بالا روی یک سس تمرکز کن و با <span class="en">Portion Scaler</span> داخلی، مقدارهای قابل‌مشاهده را تغییر بده.</p><table class="ing only-sauce s-sweet-sour"><caption><span class="en">McDonald’s Sweet and Sour Sauce</span> <i>(آماده‌سازی ۵ دقیقه · پخت ۵ دقیقه · <span data-scale-quantity>۱۲</span> سرو)</i><span class="table-choice-note">مواد فقط برای همین سس</span></caption><tbody>
 <tr><th>مربای زردآلو</th><td class="amt">¼ پیمانه (۶۰ گرم)</td></tr>
@@ -184,7 +188,7 @@
 <tr><th><span class="en">White Pepper</span></th><td class="amt">مقدار بسیار کم</td></tr>
 <tr><th>آب سرد، به مقدار لازم</th><td class="amt">۱ تا ۲ ق.چ</td></tr>
 </tbody></table>
-<table class="ing only-sauce s-patty-melt"><caption>سس پتی ملت با پیاز کاراملی <i>(پخت پیاز ۳۰ دقیقه؛ پیش از مخلوط‌کردن خنک شود)</i><span class="table-choice-note">مواد فقط برای همین سس</span></caption><tbody>
+<table class="ing only-sauce s-patty-melt"><caption><span class="en">Caramelized Onion Patty Melt Sauce</span> <i>(پخت پیاز ۳۰ دقیقه؛ پیش از مخلوط‌کردن خنک شود)</i><span class="table-choice-note">مواد فقط برای همین سس</span></caption><tbody>
 <tr><th>پیاز، نگینی خردشده</th><td class="amt">۲ عدد</td></tr>
 <tr><th>کرهٔ بدون نمک</th><td class="amt">۲ قاشق غذاخوری (۲۸ گرم)</td></tr>
 <tr><th>خیارشور شویددار، ریز نگینی خردشده</th><td class="amt">۲ عدد</td></tr>
@@ -199,7 +203,7 @@
 <main class="r-main"><p class="muted" style="font-size:16px;line-height:1.95;margin-bottom:32px"><b>نمای کلی:</b> این مجموعه ۱۱ سس مستقل را در یک ایستگاه کاربردی نگه می‌دارد: یک سس شیرین‌وترش میوه‌ای و سرکه‌ای که با <span class="en">Cornstarch</span> غلیظ می‌شود، دو سس سرد بر پایه‌ی سبزی و ادویه، <span class="en">Honey BBQ</span>، <span class="en">Ketchup</span> با <span class="en">Jalapeño</span> زغالی، مایونز با <span class="en">Immersion Blender</span>، سس تند بر پایه‌ی <span class="en">Dried Chile</span>، دیپ خردل‌ومایونز <span class="en">KFC</span>، <span class="en">Hot Honey</span> با <span class="en">Dried Chile</span>، <span class="en">Creamy Garlic Aioli</span> و سس پتی ملت با پیاز کاراملی. یک سس را انتخاب کن یا هر یازده سس را برای مقایسه باز بگذار.</p>
 <section class="phase" id="equipment"><div class="phase-head"><span class="phase-no">چیدمان مشترک</span><h2>تجهیزات کل مجموعه</h2></div><ul class="sub"><li>کاسه‌های کوچک و متوسط، <span class="en">Balloon Whisk</span>، پیمانه و قاشق اندازه‌گیری، <span class="en">Digital Scale</span></li><li>شیرجوش کوچک <i>(برای <span class="en">Sweet &amp; Sour</span>، <span class="en">Honey BBQ</span> و سس پتی ملت)</i></li><li><span class="en">High-Speed Blender</span> <i>(برای <span class="en">Spicy Ketchup</span> و <span class="en">Fire Sauce</span>)</i></li><li><span class="en">Immersion Blender</span> + ظرف بلند و باریک یک‌چهارم گالنی <i>(برای <span class="en">Easy Mayonnaise</span>)</i></li><li><span class="en">Fine-Mesh Strainer</span> <i>(اختیاری برای <span class="en">Fire Sauce</span>)</i></li><li>شعله‌ی مستقیم یا <span class="en">Broiler</span>، <span class="en">Plastic Wrap</span> و دستمال کاغذی نم‌دار <i>(برای <span class="en">Spicy Ketchup</span>)</i></li></ul></section>
 
-<section class="phase" id="chile-guide"><div class="phase-head"><span class="phase-no">راهنمای مواد</span><h2>شناخت <span class="en">Chile</span>ها: تندی، طعم و کاربرد</h2></div>
+<section class="phase chile-guide-only" id="chile-guide"><div class="phase-head"><span class="phase-no">راهنمای مواد</span><h2>شناخت <span class="en">Chile</span>ها: تندی، طعم و کاربرد</h2></div>
 <p><b><span class="en">Chile</span></b> نام اسپانیایی / مکزیکی ماده است؛ <b><span class="en">Chili</span></b> املای رایج انگلیسی و همین‌طور نام خوراک گوشتی است. تندی تنها معیار انتخاب نیست: <span class="en">Dried Chile</span>ها برای میوه‌ای‌بودن، دود، رنگ، تانن و عمق طعم انتخاب می‌شوند. بازه‌ی <span class="en">Scoville</span> با محصول و تولیدکننده تغییر می‌کند.</p>
 <div class="guide-wrap"><table class="guide"><thead><tr><th>نوع</th><th>هویت تازه ← خشک</th><th><span class="en">SHU</span> تقریبی</th><th>طعم</th><th>بهترین کاربرد</th></tr></thead><tbody>
 <tr><th><span class="en">Ancho</span></th><td><span class="en">Poblano</span> رسیده ← <span class="en">Dried Ancho</span></td><td>۱٬۰۰۰ تا ۲٬۰۰۰</td><td>کشمش، آلو و کاکائو؛ بسیار ملایم</td><td>عمق تیره در <span class="en">Mole</span>، <span class="en">Adobo</span>، خوراک‌های آرام‌پز و <span class="en">Chile con Carne</span></td></tr>
@@ -316,7 +320,7 @@
 <div class="callout"><span class="lbl">نکات سیر و <span class="en">Aioli</span></span><ul class="sub"><li>با <b><span data-scale-quantity>۱</span> حبه‌ی کوچک</b> شروع کن؛ سیر خام هنگام استراحت قوی‌تر می‌شود. فقط پس از سرمایش و چشیدن، مقدار بیشتری اضافه کن.</li><li>برای طعم تمیزتر، از سیر تازه‌ی رنده‌شده استفاده کن، نه سیر خردشده‌ی شیشه‌ای.</li><li>در ظرف دربسته داخل یخچال نگهداری کن و ظرف <b>۳ روز</b> مصرف کن.</li><li>این یک سس به سبک <span class="en">Aioli</span> بر پایه‌ی <span class="en">Mayonnaise</span> است، نه <span class="en">Aioli</span> سنتیِ صرفاً روغن و سیر. رسپی لینک‌شده‌ی <a href="https://www.thespruceeats.com/aioli-garlic-mayonnaise-2216029" rel="noopener" target="_blank"><span class="en">The Spruce Eats</span></a> یک <span class="en">Garlic Mayonnaise</span> از صفر است؛ روش آهسته‌ی <span class="en">Emulsion</span> روغن و تخم‌مرغ در آن، رویکردی متفاوت و سنتی‌تر است.</li></ul></div>
 </section>
 
-<section class="phase only-sauce s-patty-melt" id="patty-melt"><div class="phase-head"><span class="phase-no">سس ۱۱ از ۱۱</span><h2>سس پتی ملت با پیاز کاراملی</h2></div>
+<section class="phase only-sauce s-patty-melt" id="patty-melt"><div class="phase-head"><span class="phase-no">سس ۱۱ از ۱۱</span><h2 class="en">Caramelized Onion Patty Melt Sauce</h2></div>
 <div class="phase-when">پخت پیاز ۳۰ دقیقه؛ سپس خنک‌کردن پیش از مخلوط‌کردن</div>
 <ol class="steps">
 <li><h4>پیاز را کاراملی کن</h4><p>پیازها را نگینی خرد کن. کره را در شیرجوش کوچکی روی حرارت متوسط آب کن. وقتی کره شروع به قل‌زدن کرد، پیاز را با یک پنس شکر و کمی نمک اضافه کن. حدود ۳۰ دقیقه روی حرارت متوسط بپز و گاهی هم بزن تا پیاز طلایی و کاراملی شود. بگذار خنک شود.</p></li>

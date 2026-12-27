@@ -29,6 +29,10 @@
   body[data-sauce="hot-honey"] .only-sauce:not(.s-hot-honey){display:none!important}
   body[data-sauce="garlic-aioli"] .only-sauce:not(.s-garlic-aioli){display:none!important}
   body[data-sauce="patty-melt"] .only-sauce:not(.s-patty-melt){display:none!important}
+  /* English TOC links must retain the pill's flex alignment in RTL. */
+  .toc a.en{display:inline-flex;align-items:center}
+  /* The guide covers chile peppers, including cayenne and smoked paprika. */
+  body:not([data-sauce="all"]):not([data-sauce="blackened-ranch"]):not([data-sauce="honey-bbq"]):not([data-sauce="spicy-ketchup"]):not([data-sauce="fire"]):not([data-sauce="kfc"]):not([data-sauce="hot-honey"]) .chile-guide-only{display:none!important}
   .guide-wrap{overflow-x:auto;margin:18px 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
   table.guide{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
   table.guide th,table.guide td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
@@ -53,7 +57,7 @@
 <button class="mode-tab" data-set-sauce="kfc" type="button"><strong class="en">KFC Sauce</strong><small>Prep 5 min · Cook 5 min · Serves <span data-scale-quantity>16</span></small></button>
 <button class="mode-tab" data-set-sauce="hot-honey" type="button"><strong class="en">Hot Honey — Chile de Árbol</strong><small>Prep 5 min · Cook 5 min · Dried-chile infusion</small></button>
 <button class="mode-tab" data-set-sauce="garlic-aioli" type="button"><strong class="en">Creamy Garlic Aioli</strong><small>Yield ¾ cup · Prep 10 min + 30 min chill</small></button>
-<button class="mode-tab" data-set-sauce="patty-melt" type="button"><strong>Caramelized Onion Patty Melt Sauce</strong><small>Cook onions 30 minutes · cool before mixing</small></button></div></div>
+<button class="mode-tab" data-set-sauce="patty-melt" type="button"><strong class="en">Caramelized Onion Patty Melt Sauce</strong><small>Cook onions 30 minutes · cool before mixing</small></button></div></div>
 <div class="toc"><a href="#equipment">Equipment</a>
 <a class="only-sauce s-sweet-sour en" href="#sweet-sour">McDonald’s Sweet & Sour</a>
 <a class="only-sauce s-blackened-ranch en" href="#blackened-ranch">Popeyes Blackened Ranch</a>
@@ -65,8 +69,8 @@
 <a class="only-sauce s-kfc en" href="#kfc">KFC Sauce</a>
 <a class="only-sauce s-hot-honey en" href="#hot-honey">Hot Honey — Chile de Árbol</a>
 <a class="only-sauce s-garlic-aioli en" href="#garlic-aioli">Creamy Garlic Aioli</a>
-<a class="only-sauce s-patty-melt" href="#patty-melt">Caramelized Onion Patty Melt Sauce</a>
-<a href="#chile-guide">Chile Guide</a>
+<a class="only-sauce s-patty-melt en" href="#patty-melt">Caramelized Onion Patty Melt Sauce</a>
+<a class="chile-guide-only" href="#chile-guide">Chile Guide</a>
 <a href="#storage">Storage &amp; Preservation</a></div>
 <div class="r-body"><aside class="r-aside"><div class="ing-card"><h3>Ingredients</h3><p class="note"><b>Independent formulas:</b> Every table keeps its own source yield. Use the selector above to focus on one sauce, and the built-in portion scaler to resize visible quantities.</p><table class="ing only-sauce s-sweet-sour"><caption>McDonald’s Sweet and Sour Sauce <i>(Prep 5 minutes · Cook 5 minutes · Serves <span data-scale-quantity>12</span>)</i><span class="table-choice-note">Ingredients for this sauce only</span></caption><tbody>
 <tr><th>Apricot jam</th><td class="amt">¼ cup (60g)</td></tr>
@@ -199,7 +203,7 @@
 <main class="r-main"><p class="muted" style="font-size:16px;line-height:1.95;margin-bottom:32px"><b>Overview:</b> This collection keeps eleven sauces in one practical station: one fruit-and-vinegar sweet-and-sour thickened with cornstarch, two herb/spice-forward chilled sauces, honey BBQ, charred-jalapeño ketchup, immersion-blender mayonnaise, a dried-chile fire sauce, KFC's mustard-mayo dip, a separately sourced dried-chile Hot Honey, a chilled Creamy Garlic Aioli, and a caramelized-onion Patty Melt Sauce. Select one sauce above or leave all eleven open for comparison.</p>
 <section class="phase" id="equipment"><div class="phase-head"><span class="phase-no">Shared Setup</span><h2>Equipment Across the Collection</h2></div><ul class="sub"><li>Small and medium mixing bowls, balloon whisk, measuring cups / spoons, digital scale</li><li>Small saucepan <i>(Sweet &amp; Sour, Honey BBQ and Patty Melt Sauce)</i></li><li>High-speed blender <i>(Spicy Ketchup and Fire Sauce)</i></li><li>Immersion blender + tall, narrow quart container <i>(Easy Mayonnaise)</i></li><li>Fine-mesh strainer <i>(optional for Fire Sauce)</i></li><li>Open flame or broiler, plastic wrap, and damp paper towel <i>(Spicy Ketchup)</i></li></ul></section>
 
-<section class="phase" id="chile-guide"><div class="phase-head"><span class="phase-no">Pantry Guide</span><h2>Essential Chiles: Heat, Flavor &amp; Purpose</h2></div>
+<section class="phase chile-guide-only" id="chile-guide"><div class="phase-head"><span class="phase-no">Pantry Guide</span><h2>Essential Chiles: Heat, Flavor &amp; Purpose</h2></div>
 <p><b>Chile</b> is the Spanish/Mexican ingredient name; <b>chili</b> is the common English spelling and also the name of the stew. Heat is only one variable: dried chiles are chosen for fruit, smoke, color, tannin, and depth. Scoville ranges vary by crop and producer.</p>
 <div class="guide-wrap"><table class="guide"><thead><tr><th>Chile</th><th>Fresh → Dried Identity</th><th>Approx. SHU</th><th>Flavor</th><th>Best Role</th></tr></thead><tbody>
 <tr><th>Ancho</th><td>Ripe poblano → dried ancho</td><td>1,000–2,000</td><td>Raisin, plum, cocoa; very mild</td><td>Dark depth in mole, adobo, braises, chile con carne</td></tr>
